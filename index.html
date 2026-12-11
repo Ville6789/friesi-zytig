@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Friesi Zytig</title>
+  <meta name="description" content="Die aktuelle Ausgabe der Friesi Zytig kaufen oder ein Abo abschliessen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #08030f;
+      --violet: #32105c;
+      --violet-dark: #16072f;
+      --green: #66ff66;
+      --pink: #ff64a8;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--violet-dark);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .hero {
+      min-height: 680px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 92%, #315fff 0, transparent 38%),
+        radial-gradient(circle at 88% 76%, #19cfe7 0, transparent 36%),
+        radial-gradient(circle at 52% 0%, #ff39c7 0, transparent 55%),
+        #46148a;
+      padding: 24px 0 80px;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo {
+      color: var(--green);
+      font: 400 22px "Bowlby One", Impact, sans-serif;
+      text-decoration: none;
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+    .button {
+      display: inline-block;
+      border: 3px solid var(--ink);
+      background: var(--green);
+      box-shadow: 5px 5px 0 var(--pink);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      padding: 14px 22px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .button:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pink); background: #fff; }
+    .button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .button.big { padding: 20px 34px; font-size: 21px; }
+    .button.small { font-size: 14px; padding: 11px 16px; }
+    .hero-main { text-align: center; padding-top: 62px; }
+    h1 {
+      margin: 0;
+      color: var(--green);
+      font: 400 clamp(74px, 16vw, 176px)/.82 "Bowlby One", Impact, sans-serif;
+      letter-spacing: -6px;
+      text-transform: uppercase;
+      transform: rotate(-4deg);
+      text-shadow:
+        2px 2px 0 var(--pink), 4px 4px 0 var(--pink), 6px 6px 0 var(--pink),
+        8px 8px 0 var(--ink), 10px 10px 0 var(--ink), 12px 12px 0 var(--ink);
+    }
+    .tagline { margin: 48px 0 30px; font-size: 25px; font-weight: 700; text-shadow: 0 2px 0 #000; }
+    section { padding: 88px 0; }
+    h2 {
+      margin: 0 0 32px;
+      font: 400 clamp(32px, 6vw, 48px)/1 "Bowlby One", Impact, sans-serif;
+      text-transform: uppercase;
+    }
+    .current-grid { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: 64px; align-items: center; }
+    .cover {
+      aspect-ratio: 3/4;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      border: 3px solid var(--green);
+      box-shadow: 10px 10px 0 var(--pink);
+      background: linear-gradient(145deg, #28105b, #542199);
+      padding: 24px;
+    }
+    .cover strong { display: block; color: var(--green); font: 400 48px/.9 "Bowlby One", Impact, sans-serif; transform: rotate(-5deg); }
+    .cover span { margin-top: 24px; font-size: 18px; }
+    .buy { background: var(--violet); border-block: 3px solid var(--ink); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .card {
+      border: 3px solid var(--green);
+      background: var(--violet-dark);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 32px;
+    }
+    .card.pink { border-color: var(--pink); }
+    .card h3 { margin: 0 0 8px; font-size: 28px; }
+    .card p { line-height: 1.55; min-height: 54px; }
+    .price { color: var(--green); font: 400 42px "Bowlby One", Impact, sans-serif; margin: 22px 0 30px; }
+    .card.pink .price { color: var(--pink); }
+    .pay {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 48px;
+      border: 3px solid var(--green);
+      box-shadow: 8px 8px 0 var(--ink);
+      background: var(--violet-dark);
+      padding: 32px;
+    }
+    .pay ol { margin: 0; padding-left: 24px; font-size: 19px; line-height: 1.6; }
+    .pay strong { color: var(--green); }
+    footer { background: #000; padding: 44px 0; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; line-height: 1.6; }
+    footer strong { color: var(--green); }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .hero { min-height: 560px; }
+      h1 { letter-spacing: -3px; }
+      .current-grid, .cards { grid-template-columns: 1fr; }
+      .current-grid { gap: 40px; }
+      .cover { max-width: 340px; width: 100%; }
+      footer .wrap { display: grid; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="logo" href="#">Friesi Zytig</a>
+        <a class="button small" href="#kaufen">Zeitung kaufen</a>
+      </nav>
+      <div class="hero-main">
+        <h1>Friesi<br>Zytig</h1>
+        <p class="tagline">Modern. Frisch. Zeitgemäss.</p>
+        <a class="button big" href="#kaufen">Zeitung kaufen</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap current-grid">
+        <div class="cover" role="img" aria-label="Titelseite der aktuellen Ausgabe">
+          <strong>Friesi<br>Zytig</strong>
+          <span>Aktuelle Ausgabe</span>
+        </div>
+        <div>
+          <h2>Die aktuelle Ausgabe</h2>
+          <a class="button" href="#kaufen">Jetzt kaufen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="buy" id="kaufen">
+      <div class="wrap">
+        <h2>Zeitung kaufen</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Einzelausgabe</h3>
+            <p>Die aktuelle Ausgabe, direkt zu dir.</p>
+            <div class="price">CHF 2.–</div>
+            <a class="button" href="#bezahlen">Kaufen</a>
+          </article>
+          <article class="card pink">
+            <h3>Abonnement</h3>
+            <p>Drei Ausgaben im Paket.</p>
+            <div class="price">CHF 5.–</div>
+            <a class="button" href="#bezahlen">Abo starten</a>
+          </article>
+        </div>
+
+        <div class="pay" id="bezahlen">
+          <h3>So bestellst und bezahlst du</h3>
+          <ol>
+            <li>Schreib uns eine E-Mail an <strong>Friesi.zytig@outlook.com</strong> mit deiner Bestellung: CHF 2.– für eine Ausgabe oder CHF 5.– für das Abo mit drei Ausgaben.</li>
+            <li>Wir schicken dir die TWINT-Zahlungsangaben zurück.</li>
+            <li>Nach deiner Zahlung bearbeiten wir deine Bestellung.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <div class="wrap">
+      <div><strong>Friesi Zytig</strong><br>Schweighofstrasse 180<br>8045 Zürich</div>
+      <div><strong>Friesi.zytig@outlook.com</strong></div>
+    </div>
+  </footer>
+</body>
+</html>
